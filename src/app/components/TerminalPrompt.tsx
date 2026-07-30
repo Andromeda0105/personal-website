@@ -101,7 +101,7 @@ export function TerminalPrompt() {
   }
 
   return (
-    <section className="mx-auto flex min-h-screen w-full max-w-3xl items-center px-4 pt-20">
+    <section className="relative z-10 mx-auto flex min-h-screen w-full max-w-3xl items-center px-4 pt-20">
       <div className="flex h-[430px] w-full flex-col overflow-hidden rounded-lg border-2 border-of-stroke bg-[#2b2430] shadow-[0_18px_55px_rgba(210,0,98,0.16)]">
         <div className="flex h-11 items-center justify-between border-b-2 border-of-stroke bg-card px-4">
           <div className="flex items-center gap-2" aria-hidden="true">

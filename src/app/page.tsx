@@ -3,6 +3,8 @@ import { TerminalPrompt } from "./components/TerminalPrompt";
 import { SectionTitle } from "./components/SectionTitle";
 import { AbilityTable } from "./components/AbilityTable";
 import { ProjectCard } from "./components/ProjectCard";
+import { ContactItem } from "./components/ContactItem";
+import { BackgroundDecor } from "./components/BackgroundDecor";
 
 const projects = [
     {
@@ -21,13 +23,35 @@ const projects = [
     },
   ];
 
+const contacts = [
+  {
+    title: "github",
+    handle: "Andromeda0105",
+    href: "https://github.com/Andromeda0105",
+    icon: "",
+  },
+  {
+    title: "instagram",
+    handle: "@andromeda_0501",
+    href: "https://www.instagram.com/andromeda_0501",
+    icon: "",
+  },
+  {
+    title: "email",
+    handle: "0501dylan.andromeda@gmail.com",
+    href: "mailto:0501dylan.andromeda@gmail.com",
+    icon: "",
+  },
+];
+
 export default function Home() {
   return (
-    <main className="min-h-screen bg-pink-mist text-main">
+    <main className="relative min-h-screen overflow-hidden bg-pink-mist text-main">
+      <BackgroundDecor />
       <Navbar />
       <TerminalPrompt />
 
-      <section id="about" className="min-h-screen px-4 py-24">
+      <section id="about" className="relative z-10 min-h-screen px-4 py-24">
         <SectionTitle>about</SectionTitle>
         <div className="mx-auto mt-8 w-[700px] max-w-full">
           <p className="font-body text-body-big text-of-text">
@@ -50,7 +74,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="projects" className="min-h-screen px-4 py-24">
+      <section id="projects" className="relative z-10 min-h-screen px-4 py-24">
         <SectionTitle>projects</SectionTitle>
         <div className="mx-auto mt-8 w-[700px] max-w-full">
           <div className="mx-auto mt-8 w-[700px] max-w-full">
@@ -68,10 +92,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="contact" className="min-h-screen px-4 py-24">
+      <section id="contact" className="relative z-10 min-h-screen px-4 py-24">
         <SectionTitle>contact</SectionTitle>
-        <div className="mx-auto mt-8 w-[700px] max-w-full">
-          <p className="font-body text-body text-of-text">contact info</p>
+        <div className="mx-auto mt-10 w-[700px] max-w-full">
+          <div className="mx-auto overflow-hidden rounded-lg border-2 border-of-stroke bg-[#ffeef4]/50">
+            {contacts.map((contact) => (
+              <ContactItem key={contact.title} {...contact} />
+            ))}
+          </div>
         </div>
       </section>
     </main>

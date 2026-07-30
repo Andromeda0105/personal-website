@@ -70,6 +70,29 @@ body {
   min-height: 100vh;
 }
 
+.bg-pixel-grid {
+  background-image:
+    linear-gradient(rgba(214, 88, 159, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(214, 88, 159, 0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+}
+
+.bg-pixel-dots {
+  background-image: radial-gradient(
+    rgba(170, 96, 200, 0.22) 1px,
+    transparent 1px
+  );
+  background-position: 16px 16px;
+  background-size: 32px 32px;
+}
+
 .nerd-icon {
   font-family: var(--font-hack-nerd), monospace;
   font-style: normal;
