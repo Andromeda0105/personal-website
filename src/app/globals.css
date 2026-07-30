@@ -1,26 +1,79 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Fonts */
+  --font-body: var(--font-fredoka), sans-serif;
+  --font-cute: var(--font-sniglet), cursive;
+  --font-tech: var(--font-audiowide), sans-serif;
+  --font-code: var(--font-cascadia), monospace;
+  --font-emoji: var(--font-noto-emoji), emoji;
+  --font-nerd: var(--font-hack-nerd), monospace;
+
+  /* Colors */
+  --color-background: #ffeaea;
+  --color-of-nav-text: #ff90bb;
+  --color-of-nav-hover: #ea7ba4;
+  --color-of-text: #d20062;
+  --color-of-stroke: #d6589f;
+  --color-pink-mist: #fce8ea;
+  --color-card: #ffd7d7;
+  --color-accent: #f06aae;
+  --color-accent-soft: #ff9ccf;
+  --color-accent-purple: #a78bfa;
+  --color-accent-cyan: #67e8f9;
+  --color-of-sectiontitle: #a13f76;
+  --color-of-tag: #ffd7d7;
+  --color-of-techfont: #aa60c8;
+
+  --color-main: #3a2a33;
+  --color-muted: #7a5c6a;
+  --color-soft: #9b7485;
+  --color-border-pink: #f06aae;
+
+  /* Font sizes */
+  --text-hero: 48px;
+  --text-hero--line-height: 64px;
+
+  --text-section: 36px;
+  --text-section--line-height: 44px;
+
+  --text-card: 22px;
+  --text-card--line-height: 28px;
+
+  --text-body: 16px;
+  --text-body--line-height: 26px;
+
+  --text-body-big: 20px;
+  --text-body-big--line-height: 32px;
+
+  --text-small: 14px;
+  --text-small--line-height: 22px;
+
+  --text-code: 14px;
+  --text-code--line-height: 22px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  background: #ffeaea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 9rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+.nerd-icon {
+  font-family: var(--font-hack-nerd), monospace;
+  font-style: normal;
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1;
 }
