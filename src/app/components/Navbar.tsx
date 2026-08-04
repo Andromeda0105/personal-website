@@ -2,9 +2,9 @@ import Link from "next/link";
 
 function Line({
   x,
-  y,
-  w,
-  rotate = 0,
+    y,
+    w,
+    rotate = 0,
   h = 2,
   bleed =1,
 }: {
@@ -114,7 +114,7 @@ export function Navbar() {
           <NavText href="#contact" x={320} y={13}>
             Contact
           </NavText>
-          <NavText href="https://.../blog" x={473} y={56}>
+          <NavText href="/blog" x={474} y={56}>
             <span>blog</span>
             <span aria-hidden="true" className="inline-flex font-nerd">
               

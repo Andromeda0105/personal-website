@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { SubmitEvent, useEffect, useMemo, useRef, useState } from "react";
 
 type TerminalEntry = {
   id: number;
@@ -78,7 +78,7 @@ export function TerminalPrompt() {
     output.scrollTop = output.scrollHeight;
   }, [entries]);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const prompt = value.trim();

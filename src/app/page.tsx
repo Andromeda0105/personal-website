@@ -47,7 +47,7 @@ const contacts = [
 export default function Home() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-pink-mist text-main">
-      <BackgroundDecor />
+      <BackgroundDecor detail={true}/>
       <Navbar />
       <TerminalPrompt />
 

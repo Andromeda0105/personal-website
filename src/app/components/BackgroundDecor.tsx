@@ -144,20 +144,31 @@ function PixelSignal({ className = "" }: { className?: string }) {
   );
 }
 
-export function BackgroundDecor() {
+type DecorPros = {
+  detail: boolean
+}
+
+export function BackgroundDecor(
+  {detail = true}: DecorPros
+) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      className="pointer-events-none pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
       <div className="absolute inset-0 bg-pixel-grid opacity-80" />
       <div className="absolute inset-0 bg-pixel-dots opacity-55" />
-      <PixelCat className="left-[7vw] top-[16vh] -rotate-6" />
-      <PixelCat className="right-[9vw] top-[42vh] rotate-6 scale-90" />
-      <PixelSparkle className="bottom-[12vh] left-[18vw] -rotate-12" size={32} />
-      <PixelChip className="right-[8vw] top-[18vh] rotate-6 opacity-70" />
-      <PixelHeart className="bottom-[16vh] right-[14vw] -rotate-6" />
-      <PixelSignal className="left-[7vw] top-[58vh] opacity-80" />
+      {detail ?
+        <>
+          <PixelCat className="left-[7vw] top-[16vh] -rotate-6" />
+          <PixelCat className="right-[9vw] top-[42vh] rotate-6 scale-90" />
+          <PixelSparkle className="bottom-[12vh] left-[18vw] -rotate-12" size={32} />
+          <PixelChip className="right-[8vw] top-[18vh] rotate-6 opacity-70" />
+          <PixelHeart className="bottom-[16vh] right-[14vw] -rotate-6" />
+          <PixelSignal className="left-[7vw] top-[58vh] opacity-80" />
+        </>:
+        null
+      }
     </div>
   );
 }
