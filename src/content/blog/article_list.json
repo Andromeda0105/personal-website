@@ -13,7 +13,7 @@
     "description": "整理 Heap Overflow 的基本概念與常見利用方式。",
     "cover": "/blog/heap-overflow-basics.png",
     "tags": ["CTF", "Pwn", "Heap"],
-    "date": "2026-07-20"
+    "date": "2027-07-20"
   },
   {
     "slug": "samplemarkdown",
