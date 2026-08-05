@@ -10,16 +10,9 @@ const projects = [
     {
       id: "I",
       title: "personal website",
-      href: "https://github.com/Andromeda0105",
+      href: "https://github.com/Andromeda0105/personal-website",
       description: "This website is my first project",
       tags: ["Next.js", "React", "Tailwind CSS"],
-    },
-    {
-      id: "II",
-      title: "another project",
-      href: "https://github.com/Andromeda0105",
-      description: "Another project description",
-      tags: ["TypeScript", "CSS"],
     },
   ];
 
@@ -55,7 +48,8 @@ export default function Home() {
         <SectionTitle>about</SectionTitle>
         <div className="mx-auto mt-8 w-[700px] max-w-full">
           <p className="font-body text-body-big text-of-text">
-            I am
+            Hello, I am a computer science student interested in cybersecurity, systems, and software development. Besides the field of information technology, I am also interested in physics.<br/>
+            I'm currently learning how to create projects and exploring technologies in the information field.
           </p>
         </div>
         <SectionTitle className="mt-8">education</SectionTitle>
@@ -66,6 +60,7 @@ export default function Home() {
           <p className="font-body text-body text-of-nav-text">
             College: Electrical Engineering & Computer Science<br/>
             major in Computer Science & Information Engineering
+            minor in Physics
           </p>
         </div>
         <SectionTitle className="mt-8">ability</SectionTitle>
