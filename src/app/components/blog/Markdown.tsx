@@ -7,12 +7,31 @@ import rehypeRaw from "rehype-raw";
 import "katex/dist/katex.min.css";
 import { remarkSpoiler } from "@/lib/remark-spoiler";
 import { Spoiler } from "@/app/components/blog/Spoiler";
+import { createUniqueHeadingId } from "@/lib/toc";
 
 type MarkdownProps = {
   children: string;
 };
 
+function getNodeText(node: React.ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") {
+    return String(node);
+  }
+
+  if (Array.isArray(node)) {
+    return node.map(getNodeText).join("");
+  }
+
+  if (React.isValidElement<{ children?: React.ReactNode }>(node)) {
+    return getNodeText(node.props.children);
+  }
+
+  return "";
+}
+
 export function Markdown({ children }: MarkdownProps) {
+  const headingCounts = new Map<string, number>();
+
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm, remarkMath, remarkSpoiler]}
@@ -25,13 +44,19 @@ export function Markdown({ children }: MarkdownProps) {
         ),
 
         h2: ({ children }) => (
-          <h2 className="mt-10 mb-5 font-cute text-3xl font-bold text-of-text">
+          <h2
+            id={createUniqueHeadingId(getNodeText(children), headingCounts)}
+            className="scroll-mt-28 mt-10 mb-5 font-cute text-3xl font-bold text-of-text"
+          >
             {children}
           </h2>
         ),
 
         h3: ({ children }) => (
-          <h3 className="mt-8 mb-4 font-cute text-2xl font-bold text-of-text">
+          <h3
+            id={createUniqueHeadingId(getNodeText(children), headingCounts)}
+            className="scroll-mt-28 mt-8 mb-4 font-cute text-2xl font-bold text-of-text"
+          >
             {children}
           </h3>
         ),

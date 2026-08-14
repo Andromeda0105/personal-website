@@ -49,7 +49,7 @@ export default function Home() {
         <div className="mx-auto mt-8 w-[700px] max-w-full">
           <p className="font-body text-body-big text-of-text">
             Hello, I am a computer science student interested in cybersecurity, systems, and software development. Besides the field of information technology, I am also interested in physics.<br/>
-            I'm currently learning how to create projects and exploring technologies in the information field.
+            I&apos;m currently learning how to create projects and exploring technologies in the information field.
           </p>
         </div>
         <SectionTitle className="mt-8">education</SectionTitle>
