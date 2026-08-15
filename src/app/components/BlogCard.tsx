@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { withBasePath } from "@/lib/path";
 
 type BlogCardProps = {
   slug: string;
@@ -107,7 +108,7 @@ export function BlogCard({
           }}
         >
           <Image
-            src={cover}
+            src={withBasePath(cover)}
             alt=""
             fill
             sizes="320px"

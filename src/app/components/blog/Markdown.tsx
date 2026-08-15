@@ -9,6 +9,7 @@ import "katex/dist/katex.min.css";
 import { remarkSpoiler } from "@/lib/remark-spoiler";
 import { Spoiler } from "@/app/components/blog/Spoiler";
 import { createUniqueHeadingId } from "@/lib/toc";
+import { withBasePath } from "@/lib/path";
 
 type MarkdownProps = {
   children: string;
@@ -112,6 +113,23 @@ export function Markdown({ children }: MarkdownProps) {
             {children}
           </a>
         ),
+
+        img: ({ src, alt, title }) => (
+          <img
+            src={typeof src === "string" ? withBasePath(src) : undefined}
+            alt={alt ?? ""}
+            title={title}
+            loading="lazy"
+            className="
+              my-6
+              max-w-full
+              rounded-lg
+              border-2
+              border-of-stroke
+            "
+          />
+        ),
+
 
         ul: ({ children }) => (
           <ul className="my-4 ml-6 list-disc space-y-2">
