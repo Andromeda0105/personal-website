@@ -48,8 +48,8 @@ const hackNerd = localFont({
   });
 
 export const metadata: Metadata = {
-  title: "My Website",
-  description: "Cute tech personal website",
+  title: "andromeda M31",
+  description: "personal website",
 };
 export default function RootLayout({
   children,
